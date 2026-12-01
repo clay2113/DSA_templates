@@ -35,4 +35,36 @@ Note that there is a limiting value
                         break
                     ans.append(p)
             return ans  
+
+
+#CHECKING IF A QUERY IS PALINDROME IN O(1) TIME FROM O(N) PREPROCESSING
+class manacher:
+    def __init__(self,s):
+        n=len(s)
+        self.d1=[0]*n
+        self.d2=[0]*n
+        l,r=0,-1
+        for i in range(n):
+            k=1 if i>r else min(self.d1[l+r-i],r-i+1)
+            while i-k>=0 and i+k<n and s[i-k]==s[i+k]:
+                k+=1
+            self.d1[i]=k
+            if i+k-1>r:
+                l=i-k+1
+                r=i+k-1
+        l,r=0,-1
+        for i in range(n):
+            k=0 if i>r else min(self.d2[l+r-i+1],r-i+1)
+            while i-k-1>=0 and i+k<n and s[i-k-1]==s[i+k]:
+                k+=1
+            self.d2[i]=k
+            if i+k-1>r:
+                l=i-k
+                r=i+k-1
+                    
+    def ispal(self,l,r):
+        length=r-l+1
+        if length&1:
+            return self.d1[(l+r)//2]>=length//2+1
+        return self.d2[(l+r+1)//2]>=length//2
         
