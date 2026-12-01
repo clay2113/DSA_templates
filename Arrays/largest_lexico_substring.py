@@ -1,14 +1,20 @@
 def max_lex(s):
             n=len(s)
-            i,j,k=0,1,0
+            i,j,k,p=-1,0,1,1
             while j+k<n:
-                if s[i+k]==s[j+k]:
-                    k+=1
-                elif s[i+k]<s[j+k]:
-                    i=j
-                    j+=k+1
-                    k=0
+                a,b=s[i+k],s[j+k]
+                if a==b:
+                    if k==p:
+                        j+=p
+                        k=1
+                    else:
+                        k+=1
+                elif a>b:
+                    j+=k
+                    p=j-i
+                    k=1
                 else:
-                    j+=k+1
-                    k=0
-            return i
+                    i=j
+                    j=i+1
+                    k=p=1
+            return i+1
