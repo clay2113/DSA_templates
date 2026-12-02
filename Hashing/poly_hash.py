@@ -30,6 +30,35 @@
                 return False
             return self.hash(l1,r1)==self.hash(l2,r2)
 
+#ALTERNATIVE 
+class RollingHash64:
+        #NittinS Snippets
+        MOD1=1000000007
+        MOD2=1000000009
+        BASE=911382323
+        def __init__(self,a):
+            self.n=len(a)
+            self.pow1=[1]*(self.n+1)
+            self.pow2=[1]*(self.n+1)
+            self.pref1=[0]*(self.n+1)
+            self.pref2=[0]*(self.n+1)
+            for i in range(self.n):
+                x=ord(a[i]) if isinstance(a,str) else a[i]
+                x+=1
+                self.pow1[i+1]=self.pow1[i]*self.BASE%self.MOD1
+                self.pow2[i+1]=self.pow2[i]*self.BASE%self.MOD2
+                self.pref1[i+1]=(self.pref1[i]*self.BASE+x)%self.MOD1
+                self.pref2[i+1]=(self.pref2[i]*self.BASE+x)%self.MOD2
+        def hash(self,l,r):
+            k=r-l+1
+            h1=(self.pref1[r+1]-self.pref1[l]*self.pow1[k])%self.MOD1
+            h2=(self.pref2[r+1]-self.pref2[l]*self.pow2[k])%self.MOD2
+            return h1,h2
+        def equal(self,l1,r1,l2,r2):
+            if r1-l1!=r2-l2:
+                return False
+            return self.hash(l1,r1)==self.hash(l2,r2)
+
 
 # REPEATED ROLLING HASH
 # NittinS Snippets
