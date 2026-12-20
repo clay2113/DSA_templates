@@ -22,6 +22,8 @@ def query(l,r,i,p,q):
     return left+right
 
 
+
+
 #SUM OF ALL SUBARRAY L,R WITH ALL SUBARRAY IN O(1)
 def preprocess(a):
 #NittinS Snippets
@@ -42,3 +44,28 @@ def query(l,r,p,q,z):
     y=q[r+1]-q[l]
     v=z[r+1]-z[l]
     return (l*s-l*l)*x+(s+l)*y-v
+
+
+
+
+
+#SUM OF ALL SUBARRAY L,R WITH ALL SUBARRAY IN O(1) WITH R INCLUSIVE AND L INCLUSIVE 
+def preprocess(a):
+#NittinS Snippets
+    n=len(a)
+    p=[0]*(n+1)
+    q=[0]*(n+1)
+    for i,x in enumerate(a):
+        p[i+1]=p[i]+x
+        q[i+1]=q[i]+i*x
+    return p,q
+
+def query(l,r,p,q):
+#NittinS Snippets
+    s=p[r+1]-p[l]
+    w=q[r+1]-q[l]
+
+    left=(r-l+1)*s-(w-l*s)
+    right=(r-l+1)*s-((r+1)*s-w)
+
+    return left,right
