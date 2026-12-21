@@ -9,7 +9,7 @@
 from bisect import bisect_left,bisect_right
 
 class SegTreeMin:
-    #NittinS Snippets --> https://github.com/clay2113/DSA_templates
+    #Template by NittinS --> https://github.com/clay2113/DSA_templates
     def __init__(self,a):
         self.x=sorted(set(a))
         self.n=len(self.x)
@@ -49,3 +49,4 @@ class SegTreeMin:
             l>>=1
             r>>=1
         return res+self.lazy
+    #Template by NittinS --> https://github.com/clay2113/DSA_templates
